@@ -1,0 +1,134 @@
+<project name="SDARTS SOAP Api" default="soapsdarts client release" basedir=".">
+    <description>
+        SDARTS SOAP Api build
+    </description>
+  <!-- set global properties for this build -->
+  <property name="src" location="."/>
+  <property name="build" location="../build"/>
+  <property name="dist_client"  location="../dist/soapsdarts_client"/>
+  <property name="dist_server"  location="../dist/soapsdarts_server"/>
+  <property name="dist_tools"  location="../dist"/>
+  <property name="sdartssrc" location="../sdarts"/>
+  <property name="3rdParty" value="${sdartssrc}/3rdParty"/>
+
+  <fileset dir="${3rdParty}" id="OtherLibs">
+	<filename name="htmlparser.jar"/>
+  </fileset>
+ 
+  <fileset dir="${3rdParty}" id="AxisLibs">
+	<filename name="axis-1_1/*.jar"/>
+  </fileset>
+  
+  <fileset dir="${3rdParty}" id="SdlipLibs">
+	<filename name="sdlip-2_0.jar"/>
+  </fileset>
+  
+  <fileset dir="${dist_server}" id="SDARTSLibs">
+	<include name="sdartsbean.jar"/>
+	<include name="dbselection.util.jar"/> 
+  </fileset>
+  
+  <target name="init_server">
+    <!-- Create the build directory structure used by compile -->
+    <delete dir="${build}"/>
+    <delete dir="${dist_server}"/>
+    <mkdir dir="${build}"/>
+    <mkdir dir="${dist_server}"/>
+    <!-- Import SDARTS libraries -->
+    <ant inheritAll="false" dir="${sdartssrc}" antfile="Build.xml" target="${dbselection}"/>
+	<ant inheritAll="false" dir="${sdartssrc}" antfile="Build.xml" target="${sdartsbean}"/>
+	<move todir="${dist_server}">
+		<fileset dir="${dist_tools}">
+			<include name="sdartsbean.jar"/>
+			<include name="dbselection.util.jar"/> 
+		</fileset>
+	</move>
+	<copy todir="${dist_server}">
+  		<fileset refid="SdlipLibs"/>
+	</copy>
+  </target>
+
+  <target name="validate" unless="targetjar">
+  	<fail message="This task cannot be executed directly."/>
+  </target>
+
+  <target name="compile_client" description="compile the source">
+    <antcall target="validate"/>
+    <javac srcdir="${src}" destdir="${build}" excludes="samples/**,edu/columbia/cs/sdarts/soapAPI/**">
+	    <classpath>
+			<fileset refid="AxisLibs"/>
+		</classpath>
+    </javac>
+  </target>
+
+  <target name="compile_server">
+    <antcall target="validate"/>
+    <javac srcdir="${src}" destdir="${build}" includes="edu/columbia/cs/sdarts/soapAPI/**">
+	    <classpath>
+	  		<fileset refid="SDARTSLibs"/>
+	  		<fileset refid="SdlipLibs"/>
+	  		<fileset refid="AxisLibs"/>
+	  		<fileset refid="OtherLibs"/>
+		</classpath>
+    </javac>
+  </target>
+
+  <target name="dist_client" depends="compile_client" if="targetjar">
+  	<mkdir dir="${dist_client}/lib"/>
+    <jar jarfile="${dist_client}/lib/${targetjar}" basedir="${build}"/>
+  	<copy todir="${dist_client}/lib">
+  		<fileset refid="AxisLibs"/>
+	</copy>
+  </target>
+
+  <target name="dist_server" depends="compile_server" if="targetjar">
+  	<mkdir dir="${dist_server}"/>
+    <jar jarfile="${dist_server}/${targetjar}" basedir="${build}"/>
+  	<copy todir="${dist_server}">
+  		<fileset refid="SDARTSLibs"/>
+  		<fileset refid="SdlipLibs"/>
+  		<fileset refid="OtherLibs"/>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/soapAPI">
+			<include name="deploy.wsdd"/>
+			<include name="undeploy.wsdd"/> 
+		</fileset>
+	</copy>
+  </target>
+
+  
+  <target name="soapsdarts client release" description="generate release distribution">
+  	<property name="targetjar" value="soapsdarts.jar"/>
+  	<property name="sdartsbean" value="sdartsbean release"/>
+  	<property name="dbselection" value="dbselection release"/>  
+
+  	<antcall target="dist_client"/>
+  </target>
+
+  <target name="soapsdarts client debug" description="generate debug distribution" >
+  	<property name="targetjar" value="soapsdarts.jar"/>
+  	<property name="sdartsbean" value="sdartsbean debug"/>
+  	<property name="dbselection" value="dbselection debug"/>
+  	
+  	<!-- Copy source code into distribution directory -->
+  	<mkdir dir="${dist_client}/src"/>
+  	<copy todir="${dist_client}/src">
+  		<fileset dir="${src}">
+  			<include name="edu/columbia/cs/sdarts/**.java"/>
+  		</fileset>
+  	</copy>
+  	<copy todir="${dist_client}">
+  		<fileset dir="${src}/samples"/>
+  	</copy>
+	
+	<antcall target="dist_client"/>
+  </target>
+
+  <target name="soapsdarts server" description="generate server-side release disctribution">
+  	<property name="targetjar" value="soapsdarts.jar"/>
+  	<property name="sdartsbean" value="sdartsbean release"/>
+  	<property name="dbselection" value="dbselection release"/>  
+
+  	<antcall target="init_server"/>
+  	<antcall target="dist_server"/>
+  </target>
+</project>

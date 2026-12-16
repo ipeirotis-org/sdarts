@@ -1,0 +1,47 @@
+SDARTS Soap Quick Start
+Full Download.
+
+Database Group, Columbia University Dept of Computer Science.
+Author Boyle Lee
+
+***************
+WHAT'S INCLUDED
+***************
+
+README
+------
+This file.
+
+ExampleTest.java
+----------------
+This java file provides an example of how to use the Java SDARTS SOAP API.
+
+/javadoc
+-------
+This directory contains the javadoc for the Sdarts SOAP API.
+
+/lib
+----
+This dirctory contains one large jar file that needs to be in your
+CLASSPATH inorder for you to use the Java SDARTS SOAP API.  The jar
+file also contains all the Axis classes that are needed to use the
+SDARTS soap api.
+
+
+************
+INSTALLATION
+************
+
+Make sure you set your classpath to point to the .jar file included
+in the /lib directory.
+
+Compile ExampleTest.java
+> javac ExampleTest.java
+
+Run ExampleTest.java
+> java ExampleTest
+
+
+You can use the ExampleTest.java file as a template to build your own
+SDARTS search client.
+

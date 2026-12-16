@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: edu.columbia.cs.sdarts.dbselection.DBSelectionServer
+Created-By: Jiangcheng Bao (jb605@cs.columbia.edu)
+Class-Path: lib/dbselection-complete.jar

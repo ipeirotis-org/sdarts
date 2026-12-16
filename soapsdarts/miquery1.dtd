@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by abhishek trivedi (columbia university) -->
+<!ELEMENT searchMessage (patientPerson?, informationRecipient?, document?, question, searchList?)>
+<!ELEMENT patientPerson (name?, mrn)>
+<!ELEMENT mrn (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT informationRecipient (name)>
+<!ELEMENT document (xpath)>
+<!ELEMENT xpath (#PCDATA)>
+<!ELEMENT question (queryGraph)>
+<!ELEMENT queryGraph (queryText, conceptGroup*, relations?)>
+<!ATTLIST queryGraph
+	queryScore CDATA #IMPLIED
+	queryType CDATA #IMPLIED
+	tableID CDATA #REQUIRED
+	queryGraphID CDATA #IMPLIED
+>
+<!ELEMENT queryText (#PCDATA | qConGroup)*>
+<!ELEMENT qConGroup EMPTY>
+<!ATTLIST qConGroup
+	qConGroupID IDREF #REQUIRED
+>
+<!ELEMENT conceptGroup (conceptSet?)>
+<!ATTLIST conceptGroup
+	semType CDATA #REQUIRED
+	semAbbrev CDATA #REQUIRED
+	conGroupID ID #REQUIRED
+	form CDATA #IMPLIED
+>
+<!ELEMENT conceptSet (concept)>
+<!ATTLIST conceptSet
+	conSetID ID #IMPLIED
+>
+<!ELEMENT concept EMPTY>
+<!ATTLIST concept
+	conString CDATA #REQUIRED
+	umlsStringID CDATA #IMPLIED
+	conContextWeight CDATA #REQUIRED
+>
+<!ELEMENT relations (relation*)>
+<!ELEMENT relation EMPTY>
+<!ATTLIST relation
+	relationID ID #REQUIRED
+	relType CDATA #REQUIRED
+	relAbbrev CDATA #REQUIRED
+	conGroupSource IDREF #REQUIRED
+	conGroupTarget IDREF #REQUIRED
+>
+<!ELEMENT searchList (search+)>
+<!ELEMENT search (pipeAND)>
+<!ATTLIST search
+	identifier ID #IMPLIED
+	minimum CDATA #IMPLIED
+	maximum CDATA #IMPLIED
+>
+<!ELEMENT pipeAND (pipeOR+)>
+<!ELEMENT pipeOR (pipe+)>
+<!ELEMENT pipe (ifthen+)>
+<!ATTLIST pipe
+	required (TRUE | FALSE) #REQUIRED
+>
+<!ELEMENT ifthen (if, then)>
+<!ELEMENT if (field+)>
+<!ELEMENT then (OR)>
+<!ELEMENT OR (AND*)>
+<!ELEMENT AND (word+)>
+<!ELEMENT word (field, term)>
+<!ELEMENT term (#PCDATA)>
+<!ELEMENT field (#PCDATA)>

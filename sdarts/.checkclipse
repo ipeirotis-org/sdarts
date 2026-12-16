@@ -1,0 +1,6 @@
+#Wed Jul 30 08:55:30 BST 2003
+filenames.packagenames=C\:/Program Files/eclipse/plugins/de.mvmsoft.checkclipse_1.1.0/resources/checkstyle_packages.xml
+enabled=true
+projectclassloader=false
+filenames.config=C\:/Program Files/eclipse/plugins/de.mvmsoft.checkclipse_1.1.0/resources/default_checks.xml
+filenames.filter=C\:/Program Files/eclipse/plugins/de.mvmsoft.checkclipse_1.1.0/resources/examplefilters.flt

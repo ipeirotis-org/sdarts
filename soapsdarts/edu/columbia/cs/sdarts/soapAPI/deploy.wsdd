@@ -1,0 +1,33 @@
+<deployment xmlns="http://xml.apache.org/axis/wsdd/"
+            xmlns:java="http://xml.apache.org/axis/wsdd/providers/java"
+	    xmlns:sdarts="http://sdarts.cs.columbia.edu:8080/axis/services/SdartsSearch">
+
+ <service name="SdartsSearchService" provider="java:RPC">
+  <namespace>http://sdarts.cs.columbia.edu:8080/axis/services/SdartsSearch</namespace>
+  <parameter name="className" value="edu.columbia.cs.sdarts.soapAPI.SdartsSearch"/>
+  <parameter name="allowedMethods" value="getSdartsSearchServers, getSearchableCollections, getCollectionData, getCollectionContentSummary, doQuery, doQueries, doFeedback"/>
+
+  <beanMapping qname="sdarts:QueryField"
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.QueryField"/>
+
+  <beanMapping qname="sdarts:QueryDefinition"
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.QueryDefinition"/>
+
+  <beanMapping qname="sdarts:MetaSearchQuery"
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.MetaSearchQuery"/>
+
+  <beanMapping qname="sdarts:QueryResult" 
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.QueryResult"/>
+
+  <beanMapping qname="sdarts:CollectionResult" 
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.CollectionResult"/>
+
+  <beanMapping qname="sdarts:CollectionResultRecord" 
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.CollectionResultRecord"/>
+
+  <beanMapping qname="sdarts:SdartsCollection" 
+               languageSpecificType="java:edu.columbia.cs.sdarts.soapAPI.SdartsCollection"/>
+
+ </service>
+
+</deployment>

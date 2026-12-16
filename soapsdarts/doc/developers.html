@@ -1,0 +1,55 @@
+<html>
+<head>
+<title>
+SDARTS SOAP API Developers Site
+</title>
+
+<body bgcolor=white>
+
+This site is intended to help out developers of the SDARTS SOAP API.
+
+Here are some links which may be useful to you:
+<ul>
+<li><a href="http://sdarts.cs.columbia.edu:8080/axis/sdartsSOAP/index.html">SDARTS Soap Homepage</a>
+<li><a href="javadoc_api/index.html" >javadoc </a>
+</ul>
+
+
+The SDARTS SOAP API code and documentation is under cvs repository.  The module name is: <br>
+edu/columbia/cs/sdarts/soapAPI
+<br>
+The module name for these webdocs is:<br>
+edu/columbia/cs/sdarts/soapAPI/webdocs
+<br><br>
+
+In order to properly setup your development environment correctly so that you can compile
+the code, etc. please make sure that all the jar files in /home/dli2test/xml-axis-10/lib are in your
+CLASSPATH.
+
+<br><br>
+After checking out this code, you will find all the usual Java files, as well as deploy.wsdd and 
+undeploy.wsdd files.  Please see the Apache Axis documentation on how to use these files.
+<a href="http://xml.apache.org/axis/">Apache Axis Homepage</a>  The User Guide is extremely helpful.
+<br><br>
+As a quick overview, if you wish you add classes to the API, you will need to do the following:
+<ul>
+<li>Write your java classes.
+<li>Compile your java classes.
+<li>Become the dli2test user on db-pc03
+<li>Undeploy the service using Apache Axis.
+<li>Bring down the Tomcat server.  ( see the aliases that are setup in .bashrc in /home/dli2test )
+<li>Add your classes to the sdartsSOAP.jar file in 
+/home/dli2test/jakarta-tomcat-4.1.10/webapps/axis/WEB-INF/classes/edu/columbia/cs/sdarts/soapAPI directory.  I haven't had any luck deploying the webservice by simply using a jar file, but you are more than welcome to try.
+<li>If your classes need to be serialized/unserialized, read the Apache Axis documentation to see
+how to add the appropriate entry into the deploy.wsdd file.  If you are using the built-in Axis
+Bean Searializer, you can copy the entries that are already in the deploy.wsdd file.
+<li>Start Tomcat
+<li>Deploy the service
+<li>Test using SdartsSoapTestClient.java or some similar program.
+</ul>
+
+The Javadoc for the code is not in CVS, as this can be readily reproduced using the javadoc 
+command.
+
+</body>
+</html>

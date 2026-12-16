@@ -1,0 +1,152 @@
+<project name="SDARTS" default="sdarts release" basedir=".">
+    <description>
+        SDARTS Server build
+    </description>
+  <!-- set global properties for this build -->
+  <property name="src" location="."/>
+  <property name="build" location="../build"/>
+  <property name="dist"  location="../dist/sdarts"/>
+  <property name="dist_tools"  location="../dist"/>
+  <property name="3rdParty" value="3rdParty"/>
+ 
+  <fileset dir="${3rdParty}" id="3rdPartyLibs">
+	<include name="gnu-regexp-1_1_4.jar"/>
+	<include name="lucene.jar"/>
+	<include name="sdlip-2_0.jar"/>
+	<include name="Tidy.jar"/>
+	<include name="xerces.jar"/>
+	<include name="xml-apis.jar"/>
+	<include name="xmlParserAPIs.jar"/>
+	<include name="jdom-1_1.jar"/>
+	<include name="soap-1_1.jar"/>
+	<include name="visualnumerics.jar"/>
+	<include name="htmlparser.jar"/>
+  </fileset>
+  
+  <target name="init">
+    <delete dir="${build}"/>
+    <delete dir="${dist}"/>
+    <mkdir dir="${build}"/>
+    <mkdir dir="${dist}"/>
+  </target>
+
+  <target name="init_tools">
+    <delete dir="${build}"/>
+    <mkdir dir="${build}"/>
+    <mkdir dir="${dist_tools}"/>
+  </target>
+
+  <target name="validate" unless="targetjar">
+  	<fail message="This task cannot be executed directly."/>
+  </target>
+
+  <target name="compile" description="compile the source">
+    <antcall target="validate"/>
+    <javac srcdir="${src}" destdir="${build}" includes="edu/columbia/cs/sdarts/backend/**,edu/columbia/cs/sdarts/client/**,edu/columbia/cs/sdarts/common/**,edu/columbia/cs/sdarts/dbselection/**,edu/columbia/cs/sdarts/frontend/**,edu/columbia/cs/sdarts/tools/**,edu/columbia/cs/sdarts/util/**">
+	    <classpath> <fileset refid="3rdPartyLibs"/> </classpath>
+    </javac>
+  </target>
+
+  <target name="sdartsbean" description="generate sdartsbean common" >
+	<antcall target="validate"/>
+    <javac srcdir="${src}" includes="edu/columbia/cs/sdarts/util/**,edu/columbia/cs/sdarts/common/**,edu/columbia/cs/sdarts/client/**,edu/columbia/cs/sdarts/webclient/SDARTSClient_utilities.java" destdir="${build}/sdartsbean">
+	    <classpath> 
+	    	<fileset refid="3rdPartyLibs"/> 
+	    </classpath>
+    </javac>
+    <jar jarfile="${dist_tools}/${targetjar}" basedir="${build}/sdartsbean"/>
+    <delete dir="${build}/sdartsbean"/>
+  </target>
+
+  <target name="sdartsbean debug" depends="init_tools" description="generate debug version of  sdartsbean.jar">
+    <mkdir dir="${build}/sdartsbean"/>
+  	<property name="targetjar" value="sdartsbean.jar"/>
+ 	<!-- Copy source code into distribution directory -->
+  	<copy todir="${build}/sdartsbean">
+  		<fileset dir="${src}">
+    		<include name="edu/columbia/cs/sdarts/util/*.java"/>
+    		<include name="edu/columbia/cs/sdarts/common/*.java"/>
+    		<include name="edu/columbia/cs/sdarts/client/*.java"/>
+    		<include name="edu/columbia/cs/sdarts/webclient/SDARTSClient_utilities.java"/>
+	    </fileset>
+  	</copy>
+  	<antcall target="sdartsbean"/>
+  </target>	
+
+  <target name="sdartsbean release" depends="init_tools" description="generate release version of sdartsbean.jar">
+    <mkdir dir="${build}/sdartsbean"/>
+  	<property name="targetjar" value="sdartsbean.jar"/>
+  	<antcall target="sdartsbean"/>
+  </target>	
+
+  <target name="dbselection" description="generate dbselection.util.jar" >
+  	<antcall target="validate"/>
+    <javac srcdir="${src}" includes="edu/columbia/cs/sdarts/dbselection/util/**" destdir="${build}">
+	    <classpath> <fileset refid="3rdPartyLibs"/> </classpath>
+	</javac>
+    <mkdir dir="${dist_tools}"/>
+    <jar jarfile="${dist_tools}/${targetjar}" basedir="${build}"/>
+  </target>
+  
+  <target name="dbselection debug" depends="init_tools" description="generate debug version of dbselection.util.jar">
+  	<property name="targetjar" value="dbselection.util.jar"/>
+ 	<!-- Copy source code into distribution directory -->
+  	<copy todir="${build}">
+  		<fileset dir="${src}">
+    		<include name="edu/columbia/cs/sdarts/dbselection/util/*.*"/>
+	    </fileset>
+  	</copy>
+  	<antcall target="dbselection"/>
+  </target>
+
+  <target name="dbselection release" depends="init_tools" description="generate relese version of dbselection.util.jar">
+  	<property name="targetjar" value="dbselection.util.jar"/>
+  	<antcall target="dbselection"/>
+  </target>
+  
+  <target name="dist" depends="compile" description="common distribution tasks" if="targetjar">
+  	<antcall target="validate"/>
+  	<mkdir dir="${dist}/lib"/>
+  	    <jar jarfile="${dist}/lib/sdarts-server.jar" basedir="${build}">
+	    <manifest>        
+	    	<attribute name="Main-Class" value="edu.columbia.cs.sdarts.frontend.SDARTS"/>      
+	    </manifest>
+    </jar>
+    <unjar dest="${build}">
+  		<fileset refid="3rdPartyLibs"/>
+    </unjar>
+    <jar jarfile="${dist}/lib/${targetjar}" basedir="${build}">
+	    <manifest>        
+	    	<attribute name="Main-Class" value="edu.columbia.cs.sdarts.frontend.SDARTS"/>      
+	    </manifest>
+    </jar>
+  	<copy todir="${dist}/lib">
+  		<fileset refid="3rdPartyLibs"/>
+	</copy>
+  </target>
+  
+  <target name="sdarts release" depends="init" description="generate release distribution">
+  	<property name="targetjar" value="sdarts-server-complete.jar"/>
+  	<antcall target="dist"/>
+	<copy todir="${dist}">
+		<fileset dir="${src}/tools">
+    		<include name="**/*.*"/>
+	    </fileset>
+  	</copy>
+  </target>
+
+  <target name="sdarts debug" depends="init" description="generate debug distribution" >
+  	<property name="targetjar" value="sdarts-server-complete.jar"/>
+  	<!-- Copy source code into distribution directory -->
+  	<copy todir="${build}">
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/backend"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/client"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/common"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/dbselection"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/frontend"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/tools"><include name="**/*.java"/></fileset>
+  		<fileset dir="${src}/edu/columbia/cs/sdarts/util"><include name="**/*.java"/></fileset>
+  	</copy>
+	<antcall target="dist"/>
+  </target>
+</project>

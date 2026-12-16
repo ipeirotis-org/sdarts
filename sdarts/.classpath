@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry exported="true" kind="lib" path="3rdParty/gnu-regexp-1_1_4.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/jdom-1_1.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/lucene.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/sdlip-2_0.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/Tidy.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/xerces.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/soap-1_1.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/servlet.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/xmlParserAPIs.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/xml-apis.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/htmlparser.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/wsdl4j.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/axis.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/axis-ant.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/jaxrpc.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/commons-discovery.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/commons-logging.jar"/>
+	<classpathentry exported="true" kind="lib" path="3rdParty/axis-1_1/saaj.jar"/>
+	<classpathentry kind="src" path=""/>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+	<classpathentry kind="lib" path="3rdParty/visualnumerics.jar"/>
+	<classpathentry kind="output" path=""/>
+</classpath>

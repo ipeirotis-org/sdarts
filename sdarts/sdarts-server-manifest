@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: edu.columbia.cs.sdarts.frontend.SDARTS
+Created-By: Jiangcheng Bao (jb605@cs.columbia.edu)
+Class-Path: lib/sdarts-server-complete.jar
